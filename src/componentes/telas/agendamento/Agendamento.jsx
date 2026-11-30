@@ -16,6 +16,8 @@ function Agendamento() {
   const [listaPets, setListaPets] = useState([]);
   const [exibirForm, setExibirForm] = useState(false);
   const [objeto, setObjeto] = useState({ codigo: 0, servico: '', data_agendamento: '', valor: '', pet: '' });
+  const [alerta, setAlerta] = useState({ status: "", message: "" });
+
 
   const recuperaAgendamentos = async () => {
     setListaObjetos(await getAgendamentosAPI());
@@ -82,7 +84,8 @@ function Agendamento() {
       handleChange,
       acaoCadastrar,
       exibirForm,
-      setExibirForm
+      setExibirForm,
+      alerta
     }}>
       <Tabela />
       <Formulario />
