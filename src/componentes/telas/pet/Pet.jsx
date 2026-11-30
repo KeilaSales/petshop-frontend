@@ -62,7 +62,7 @@ function Pet() {
         });
         recuperaPets();
       } catch (err) {
-        setAlerta({ status: "error", message: "Erro ao remover pet: " + err });
+        setAlerta({ status: "error", message: "Este pet não pode ser excluído pois possui agendamentos vinculados a ele. Remova os agendamentos primeiro!" });
       }
     }
   };
