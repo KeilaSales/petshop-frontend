@@ -11,6 +11,7 @@ function Pet() {
   const [exibirForm, setExibirForm] = useState(false);
   const [objeto, setObjeto] = useState({ codigo: 0, nome: "", especie: "", raca: "", tutor: "" });
   const [listaTutores, setListaTutores] = useState([]);
+  const [alerta, setAlerta] = useState({ status: "", message: "" });
 
   const recuperaPets = async () => {
     setListaObjetos(await getPetsAPI());
@@ -31,15 +32,19 @@ function Pet() {
   };
 
   const acaoCadastrar = async (e) => {
-    e.preventDefault();
+    if (e && e.preventDefault) e.preventDefault();
     const metodo = objeto.codigo === 0 ? "POST" : "PUT";
-    const retorno = await cadastraPetAPI(objeto, metodo);
-    setAlerta({
-      status: retorno.status || "success",
-      message: retorno.message || (objeto.codigo === 0 ? "Pet cadastrado com sucesso!" : "Pet atualizado com sucesso!")
-    });
-    setExibirForm(false);
-    recuperaPets();
+    try {
+      const retorno = await cadastraPetAPI(objeto, metodo);
+      setAlerta({
+        status: retorno.status || "success",
+        message: retorno.message || (objeto.codigo === 0 ? "Pet cadastrado com sucesso!" : "Pet atualizado com sucesso!")
+      });
+      setExibirForm(false);
+      recuperaPets();
+    } catch (err) {
+      setAlerta({ status: "error", message: "Erro ao salvar pet: " + err });
+    }
   };
 
   const handleChange = (e) => {
@@ -48,9 +53,17 @@ function Pet() {
   };
 
   const remover = async (codigo) => {
-    if (window.confirm("Deseja remover este pet?")) {
-      await deletePetPorCodigoAPI(codigo);
-      recuperaPets();
+    if (window.confirm("Deseja realmente remover este pet?")) {
+      try {
+        const retorno = await deletePetPorCodigoAPI(codigo);
+        setAlerta({
+          status: retorno.status || "success",
+          message: retorno.message || "Pet removido com sucesso!"
+        });
+        recuperaPets();
+      } catch (err) {
+        setAlerta({ status: "error", message: "Erro ao remover pet: " + err });
+      }
     }
   };
 
@@ -72,7 +85,8 @@ function Pet() {
       handleChange,
       acaoCadastrar,
       exibirForm,
-      setExibirForm
+      setExibirForm,
+      alerta
     }}>
       <Tabela />
       <Formulario />

@@ -63,8 +63,16 @@ function Agendamento() {
 
   const remover = async (codigo) => {
     if (window.confirm("Deseja remover este agendamento?")) {
-      await deleteAgendamentoPorCodigoAPI(codigo);
-      recuperaAgendamentos();
+      try {
+        const retorno = await deleteAgendamentoPorCodigoAPI(codigo);
+        setAlerta({
+          status: retorno.status || "success",
+          message: retorno.message || "Agendamento removido com sucesso!"
+        });
+        recuperaAgendamentos();
+      } catch (err) {
+        setAlerta({ status: "error", message: "Erro ao remover agendamento: " + err });
+      }
     }
   };
 

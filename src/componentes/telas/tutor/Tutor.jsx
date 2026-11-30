@@ -50,14 +50,15 @@ function Tutor() {
     if (window.confirm("Deseja realmente remover este tutor?")) {
       try {
         const retorno = await deleteTutorPorCodigoAPI(codigo);
-        if (retorno.status === 'error') {
-         alert(retorno.message); // Exibe o erro vindo do backend na tela do usuario
-        } else {
-          alert(retorno.message);
+        setAlerta({
+          status: retorno.status || "success",
+          message: retorno.message || "Tutor removido com sucesso!"
+        });
+        if (retorno.status !== 'error') {
           recuperaTutores();
-       }
+        }
       } catch (err) {
-        alert("Erro ao remover tutor: " + err);
+        setAlerta({ status: "error", message: "Erro ao remover tutor: " + err });
       }
     }
   };

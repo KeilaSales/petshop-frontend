@@ -18,7 +18,7 @@ function Tabela() {
         </Button>
       </div>
 
-      {alerta.message && (
+      {alerta?.message && (
         <Alert variant={alerta.status === "error" ? "danger" : "success"} className="mt-3">
           {alerta.message}
         </Alert>
