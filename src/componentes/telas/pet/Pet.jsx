@@ -53,12 +53,14 @@ function Pet() {
   };
 
   const remover = async (codigo) => {
-    if (window.confirm("Deseja realmente remover este pet?")) {
+    if (window.confirm("Deseja realmente remover este pet?")) 
+      {
       try {
         const retorno = await deletePetPorCodigoAPI(codigo);
         const msg = retorno.message || "";
 
-        if (msg.includes("agendamentos_pet_fkey") || msg.includes("23503")) {
+        if (msg.includes("agendamentos_pet_fkey") || msg.includes("23503")) 
+        {
           setAlerta({
             status: "error",
             message: "Este pet não pode ser excluído pois possui agendamentos vinculados a ele. Remova os agendamentos primeiro!"
@@ -78,8 +80,7 @@ function Pet() {
           status: "error", 
           message: "Erro ao remover pet!!"});
       }
-          return;
-       
+    }
   };
 
   useEffect(() => {
