@@ -67,8 +67,6 @@ function Pet() {
     }
   };
 
-  const [alerta, setAlerta] = useState({ status: "", message: "" });
-
   useEffect(() => {
     recuperaPets();
     recuperaTutores();
