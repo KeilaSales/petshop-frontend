@@ -1,7 +1,6 @@
 import { useContext } from "react";
 import PetContext from "./PetContext";
 import Table from 'react-bootstrap/Table';
-import { Button } from 'react-bootstrap';
 import { getUsuario } from "../../../seguranca/Autenticacao";
 import { Button, Alert } from 'react-bootstrap';
 
