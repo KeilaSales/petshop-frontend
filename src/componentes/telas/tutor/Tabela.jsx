@@ -2,9 +2,11 @@ import { useContext } from "react";
 import TutorContext from "./TutorContext";
 import Table from 'react-bootstrap/Table';
 import { Button } from 'react-bootstrap';
+import { getUsuario } from "../../../seguranca/Autenticacao";
 
 function Tabela() {
-  const { listaObjetos, remover , novoObjeto, editarObjeto} = useContext(TutorContext);
+  const { listaObjetos, remover, novoObjeto, editarObjeto } = useContext(TutorContext);
+  const usuario = getUsuario();
 
   return (
     <div style={{ padding: '20px' }}>
@@ -14,7 +16,7 @@ function Tabela() {
           <i className="bi bi-plus-circle me-1"></i> Novo Cadastro
         </Button>
       </div>
-      
+
       {listaObjetos.length === 0 && <h4>Nenhum tutor encontrado</h4>}
       {listaObjetos.length > 0 && (
         <Table striped bordered hover responsive className="mt-3">
@@ -31,12 +33,14 @@ function Tabela() {
             {listaObjetos.map((objeto) => (
               <tr key={objeto.codigo}>
                 <td align="center">
-                <Button variant="warning" size="sm" className="me-2" onClick={() => editarObjeto(objeto)}>
-                  Editar
-                </Button>
-                  <Button variant="danger" size="sm" onClick={() => remover(objeto.codigo)}>
-                    Excluir
+                  <Button variant="warning" size="sm" className="me-2" onClick={() => editarObjeto(objeto)}>
+                    Editar
                   </Button>
+                  {usuario?.tipo === "A" && (
+                    <Button variant="danger" size="sm" onClick={() => remover(objeto.codigo)}>
+                      Excluir
+                    </Button>
+                  )}
                 </td>
                 <td>{objeto.codigo}</td>
                 <td>{objeto.nome}</td>
