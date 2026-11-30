@@ -24,14 +24,14 @@ function Formulario() {
 
 
   const handleSubmit = (event) => {
-    const form = event.currentTarget;
-    if (form.checkValidity() === false) {
       event.preventDefault();
       event.stopPropagation();
-    }
+
+    const form = event.currentTarget;
     setValidated(true);
     if (form.checkValidity() === true) {
       acaoCadastrar(event);
+      setValidated(false);
     }
   };
 
@@ -79,6 +79,7 @@ function Formulario() {
                     type="text"
                     required
                     minLength={14}
+                    maxLength={15}
                     name="telefone"
                     value={objeto?.telefone || ''}
                     onChange={handleTelefoneChange}

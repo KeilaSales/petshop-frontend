@@ -37,12 +37,23 @@ function Agendamento() {
 
   const acaoCadastrar = async (e) => {
     e.preventDefault();
+    const hoje = new Date().toISOString().split("T")[0];
+    if (objeto.data_agendamento < hoje) {
+     setAlerta({ status: "error", message: "Não é permitido agendar em datas que já passaram!" });
+     setExibirForm(false);
+    return;
+    }
+
     const metodo = objeto.codigo === 0 ? "POST" : "PUT";
-    await cadastraAgendamentoAPI(objeto, metodo);
+    const retorno = await cadastraAgendamentoAPI(objeto, metodo);
+    setAlerta({
+      status: retorno.status || "success",
+      message: retorno.message || (objeto.codigo === 0 ? "Agendamento cadastrado com sucesso!" : "Agendamento atualizado com sucesso!")
+    });
     setExibirForm(false);
     recuperaAgendamentos();
   };
-
+  
   const handleChange = (e) => {
     const { name, value } = e.target;
     setObjeto({ ...objeto, [name]: value });

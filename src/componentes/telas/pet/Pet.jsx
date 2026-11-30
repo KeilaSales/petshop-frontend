@@ -33,7 +33,11 @@ function Pet() {
   const acaoCadastrar = async (e) => {
     e.preventDefault();
     const metodo = objeto.codigo === 0 ? "POST" : "PUT";
-    await cadastraPetAPI(objeto, metodo);
+    const retorno = await cadastraPetAPI(objeto, metodo);
+    setAlerta({
+      status: retorno.status || "success",
+      message: retorno.message || (objeto.codigo === 0 ? "Pet cadastrado com sucesso!" : "Pet atualizado com sucesso!")
+    });
     setExibirForm(false);
     recuperaPets();
   };
@@ -49,6 +53,8 @@ function Pet() {
       recuperaPets();
     }
   };
+
+  const [alerta, setAlerta] = useState({ status: "", message: "" });
 
   useEffect(() => {
     recuperaPets();

@@ -3,10 +3,17 @@ import TutorContext from "./TutorContext";
 import Table from 'react-bootstrap/Table';
 import { Button } from 'react-bootstrap';
 import { getUsuario } from "../../../seguranca/Autenticacao";
+import { Alert } from 'react-bootstrap';
 
 function Tabela() {
-  const { listaObjetos, remover, novoObjeto, editarObjeto } = useContext(TutorContext);
+  const { listaObjetos, remover, novoObjeto, editarObjeto, alerta } = useContext(TutorContext);
   const usuario = getUsuario();
+
+  {alerta?.message && (
+        <Alert variant={alerta.status === "error" ? "danger" : "success"}>
+          {alerta.message}
+        </Alert>
+  )}
 
   return (
     <div style={{ padding: '20px' }}>

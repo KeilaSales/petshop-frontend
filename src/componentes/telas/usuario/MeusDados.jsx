@@ -29,6 +29,21 @@ function MeusDados() {
         }
     };
 
+    const handleTelefoneChange = (e) => {
+        let value = e.target.value.replace(/\D/g, "");
+         if (value.length > 11) value = value.slice(0, 11);
+
+        if (value.length > 6) {
+            value = `(${value.slice(0, 2)}) ${value.slice(2, 7)}-${value.slice(7)}`;
+        } else if (value.length > 2) {
+            value = `(${value.slice(0, 2)}) ${value.slice(2)}`;
+        } else if (value.length > 0) {
+            value = `(${value}`;
+        }
+
+        setUsuario({ ...usuario, telefone: value });
+    };
+
     return (
         <Container className="mt-4 d-flex justify-content-center">
             <Card style={{ width: "500px" }} className="shadow p-4">
@@ -65,9 +80,11 @@ function MeusDados() {
                         <Form.Control
                             type="text"
                             required
-                            maxLength={14}
-                            value={usuario.telefone}
-                            onChange={(e) => setUsuario({ ...usuario, telefone: e.target.value })}
+                            maxLength={15}
+                            minLength={14}
+                            value={usuario.telefone || ""}
+                            onChange={handleTelefoneChange}
+                            placeholder="(54) 99999-9999"
                         />
                     </Form.Group>
                     <Form.Group className="mb-3">

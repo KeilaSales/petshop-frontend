@@ -8,6 +8,8 @@ function Tutor() {
   const [listaObjetos, setListaObjetos] = useState([]);
   const [exibirForm, setExibirForm] = useState(false);
   const [objeto, setObjeto] = useState({ codigo: 0, nome: "", telefone: "", email: "" });
+  const [alerta, setAlerta] = useState({ status: "", message: "" });
+
 
   const recuperaTutores = async () => {
     setListaObjetos(await getTutoresAPI());
@@ -24,10 +26,19 @@ function Tutor() {
   };
 
   const acaoCadastrar = async (e) => { 
-   const metodo = objeto.codigo === 0 ? "POST" : "PUT";
-   await cadastraTutorAPI(objeto, metodo);
-   setExibirForm(false);
-   recuperaTutores();
+   if (e && e.preventDefault) e.preventDefault();
+    const metodo = objeto.codigo === 0 ? "POST" : "PUT";
+    try {
+      const retorno = await cadastraTutorAPI(objeto, metodo);
+      setAlerta({
+        status: retorno.status || "success",
+        message: retorno.message || (objeto.codigo === 0 ? "Tutor cadastrado com sucesso!" : "Tutor atualizado com sucesso!")
+      });
+      setExibirForm(false);
+      recuperaTutores();
+    } catch (err) {
+      setAlerta({ status: "error", message: "Erro ao salvar tutor." });
+    }
   };
 
   const handleChange = (e) => {
@@ -65,7 +76,8 @@ function Tutor() {
       handleChange,
       acaoCadastrar,
       exibirForm,
-      setExibirForm
+      setExibirForm,
+      alerta
     }}>
       <Tabela />
       <Formulario />

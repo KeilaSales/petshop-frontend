@@ -3,9 +3,11 @@ import PetContext from "./PetContext";
 import Table from 'react-bootstrap/Table';
 import { Button } from 'react-bootstrap';
 import { getUsuario } from "../../../seguranca/Autenticacao";
+import { Button, Alert } from 'react-bootstrap';
+
 
 function Tabela() {
-  const { listaObjetos, remover, novoObjeto, editarObjeto } = useContext(PetContext);
+  const { listaObjetos, remover, novoObjeto, editarObjeto, alerta } = useContext(PetContext);
   const usuario = getUsuario();
 
   return (
@@ -16,6 +18,12 @@ function Tabela() {
           <i className="bi bi-plus-circle me-1"></i> Novo Cadastro
         </Button>
       </div>
+
+      {alerta.message && (
+        <Alert variant={alerta.status === "error" ? "danger" : "success"} className="mt-3">
+          {alerta.message}
+        </Alert>
+      )}
 
       {listaObjetos.length === 0 && <h4>Nenhum pet encontrado</h4>}
       {listaObjetos.length > 0 && (

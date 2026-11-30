@@ -33,7 +33,12 @@ function Formulario() {
 
               <Col xs={12} className="mb-3">
                 <FloatingLabel controlId="txtData" label="Data do Agendamento *">
-                  <Form.Control type="date" required name="data_agendamento" value={objeto?.data_agendamento || ''} onChange={handleChange} />
+                  <Form.Control type="date"
+                                required
+                                min={new Date().toISOString().split("T")[0]}
+                                name="data_agendamento"
+                                value={objeto?.data_agendamento ? objeto.data_agendamento.substring(0, 10) : ""}
+                                onChange={handleChange} />
                 </FloatingLabel>
               </Col>
 
